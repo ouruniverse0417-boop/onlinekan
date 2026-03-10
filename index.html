@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Linda · Kuis 5 Soal · Hadiah Link</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #fbc2c2 0%, #f8afaf 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 16px 12px;
+        }
+
+        .quiz-container {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 245, 245, 0.95);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 48px;
+            box-shadow: 0 25px 40px rgba(170, 70, 70, 0.3);
+            padding: 24px 18px 32px;
+            border: 3px solid #ffffff;
+        }
+
+        /* header linda */
+        .linda-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffe2e2;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 2px solid white;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 #dba0a0;
+        }
+
+        .linda-icon {
+            background: #ff9292;
+            width: 54px;
+            height: 54px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 5px 0 #b84c4c;
+        }
+
+        .linda-title h1 {
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+            color: #962d2d;
+            text-shadow: 2px 2px 0 #ffe0e0;
+            line-height: 1;
+        }
+
+        .linda-title p {
+            color: #b14e4e;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* instruksi kecil */
+        .info-badge {
+            background-color: #ffdbdb;
+            border-radius: 50px;
+            padding: 12px 16px;
+            margin: 10px 0 16px;
+            border: 2px dashed #ff7b7b;
+            color: #701c1c;
+            font-weight: 500;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: inset 0 2px 6px #ffe0e0;
+        }
+
+        .info-badge span {
+            font-weight: 700;
+            background: #ffb0b0;
+            padding: 5px 12px;
+            border-radius: 60px;
+            margin-left: 6px;
+            color: #3f0606;
+        }
+
+        /* grid 5 soal */
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin: 20px 0 30px;
+        }
+
+        .single-question {
+            background: white;
+            border-radius: 36px;
+            padding: 18px 16px 14px;
+            box-shadow: 0 8px 0 #cfa5a5, 0 6px 14px rgba(150, 50, 50, 0.2);
+            border: 2px solid #ffbfbf;
+        }
+
+        .q-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .q-num {
+            background: #ff9f9f;
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 2px solid white;
+            box-shadow: 0 3px 0 #b15454;
+        }
+
+        .q-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #442727;
+            line-height: 1.2;
+            flex: 1;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+            justify-content: space-between;
+        }
+
+        .option-item {
+            flex: 1 1 calc(50% - 8px);
+            min-width: 140px;
+        }
+
+        @media (max-width: 400px) {
+            .option-item {
+                flex: 1 1 100%;
+            }
+        }
+
+        .opt-button {
+            background: #fff2f2;
+            width: 100%;
+            border: 2.5px solid #ffa3a3;
+            border-radius: 50px;
+            padding: 14px 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #572e2e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 0 #bb7a7a;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .opt-button:active {
+            transform: translateY(4px);
+            box-shadow: none;
+            background: #ffe0e0;
+        }
+
+        .opt-button.selected-correct {
+            background: #c8e6c8;
+            border-color: #2e7d32;
+            box-shadow: 0 4px 0 #1b5e20;
+            color: #1d3b1d;
+        }
+
+        .opt-button.selected-wrong {
+            background: #ffe1e1;
+            border-color: #c62828;
+            box-shadow: 0 4px 0 #8b2c2c;
+            color: #691111;
+            text-decoration: line-through 2px #b71c1c;
+        }
+
+        .prefix {
+            background: #ffbebe;
+            width: 34px;
+            height: 34px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            border: 2px solid white;
+            font-size: 1.2rem;
+        }
+
+        /* area hadiah link (hanya muncul jika semua benar) */
+        .reward-area {
+            margin: 15px 0 25px;
+            background: #d9f0d9;
+            border-radius: 60px;
+            padding: 20px 16px;
+            text-align: center;
+            border: 4px solid #49a84b;
+            box-shadow: 0 8px 0 #1f6d20;
+        }
+
+        .reward-area a {
+            display: inline-block;
+            background: #ffffd0;
+            padding: 16px 28px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1b4f1b;
+            text-decoration: none;
+            border: 3px solid #2c972c;
+            box-shadow: 0 6px 0 #146414;
+            margin-top: 6px;
+            transition: 0.1s;
+            word-break: break-word;
+        }
+
+        .reward-area a:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .reset-btn {
+            background: #ffd2d2;
+            border: 3px solid white;
+            border-radius: 60px;
+            padding: 14px 30px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #962d2d;
+            box-shadow: 0 6px 0 #b45858;
+            cursor: pointer;
+            width: fit-content;
+            margin: 8px auto 0;
+            transition: 0.1s;
+            border: 2px solid #ffa0a0;
+        }
+
+        .reset-btn:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 16px;
+            color: #a14141;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container" id="lindaQuizApp">
+        <!-- HEADER -->
+        <div class="linda-header">
+            <div class="linda-icon">🌸</div>
+            <div class="linda-title">
+                <h1>Linda's 5 soal</h1>
+                <p>✨ jawab semua baru dapat link ✨</p>
+            </div>
+        </div>
+
+        <!-- info status kebenaran -->
+        <div class="info-badge" id="statusBadge">
+            ⏳ Belum ada jawaban <span id="correctCount">0/5</span>
+        </div>
+
+        <!-- container 5 soal akan diisi javascript -->
+        <div id="questionsContainer" class="questions-grid">
+            <!-- di-render via js -->
+        </div>
+
+        <!-- AREA HADIAH (LINK) MUNCUL JIKA SEMUA BENAR -->
+        <div id="rewardBox" class="reward-area hidden">
+            <div style="font-size: 1.7rem; margin-bottom: 6px;">🎉 SELAMAT! 🎉</div>
+            <div style="font-weight: 600; margin-bottom: 14px;">semua jawaban benar, klik link di bawah:</div>
+            <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer" id="finalLink">
+                🔗 DAPATKAN LINK
+            </a>
+            <div style="margin-top: 12px; font-size: 1rem;">(tautan pengetahuan umum)</div>
+        </div>
+
+        <!-- tombol reset -->
+        <button class="reset-btn" id="resetAllBtn">↻ Main lagi</button>
+        <div class="footer-note">— pilih jawaban untuk tiap soal —</div>
+    </div>
+
+    <script>
+        (function() {
+            // 5 soal pilihan ganda pengetahuan umum
+            const questions = [
+                {
+                    question: "Apa ibu kota Indonesia?",
+                    options: ["Jakarta", "Bandung", "Surabaya", "Medan"],
+                    correctIndex: 0,     // Jakarta
+                },
+                {
+                    question: "Gunung tertinggi di dunia?",
+                    options: ["Everest", "Kilimanjaro", "Merapi", "Elbrus"],
+                    correctIndex: 0,      // Everest
+                },
+                {
+                    question: "Hewan yang dikenal sebagai 'raja hutan'?",
+                    options: ["Harimau", "Singa", "Gajah", "Macan tutul"],
+                    correctIndex: 1,       // Singa
+                },
+                {
+                    question: "Planet terdekat dengan matahari?",
+                    options: ["Venus", "Bumi", "Merkurius", "Mars"],
+                    correctIndex: 2,        // Merkurius
+                },
+                {
+                    question: "Penemu bola lampu listrik?",
+                    options: ["Newton", "Einstein", "Tesla", "Edison"],
+                    correctIndex: 3,         // Edison
+                }
+            ];
+
+            // Link tujuan jika semua benar (bisa diganti sesuai keinginan)
+            const FINAL_LINK = "https://drive.google.com/file/d/1_sVv8shUqjpHnG4NpUIFOsgY8iOkkHKn/view?usp=sharing";
+
+            // State jawaban user: array dengan panjang 5, menyimpan index jawaban yang dipilih (null jika belum)
+            let userAnswers = [null, null, null, null, null];
+
+            // Elemen DOM
+            const container = document.getElementById('questionsContainer');
+            const statusBadge = document.getElementById('statusBadge');
+            const correctCountSpan = document.getElementById('correctCount');
+            const rewardBox = document.getElementById('rewardBox');
+            const finalLink = document.getElementById('finalLink');
+            const resetBtn = document.getElementById('resetAllBtn');
+
+            // Utility: hitung berapa jawaban yang benar
+            function countCorrectAnswers() {
+                let correct = 0;
+                for (let i = 0; i < questions.length; i++) {
+                    const answerIdx = userAnswers[i];
+                    if (answerIdx !== null && answerIdx === questions[i].correctIndex) {
+                        correct++;
+                    }
+                }
+                return correct;
+            }
+
+            // Perbarui tampilan status (x/5) dan munculkan reward jika semua benar
+            function updateStatusAndReward() {
+                const correct = countCorrectAnswers();
+                correctCountSpan.innerText = `${correct}/5`;
+
+                // Update badge style dinamis
+                const badge = document.getElementById('statusBadge');
+                if (correct === 5) {
+                    badge.innerHTML = '✅ LENGKAP! semua benar <span id="correctCount">5/5</span>';
+                } else {
+                    badge.innerHTML = '📝 jawaban benar <span id="correctCount">' + correct + '/5</span>';
+                }
+
+                // Tampilkan atau sembunyikan reward box (jika semua benar)
+                if (correct === 5) {
+                    rewardBox.classList.remove('hidden');
+                    // Set link href (bisa disesuaikan)
+                    finalLink.href = FINAL_LINK;
+                } else {
+                    rewardBox.classList.add('hidden');
+                }
+            }
+
+            // Merender kelima soal beserta pilihan, menandai jawaban yang sudah dipilih
+            function renderAllQuestions() {
+                let htmlStr = '';
+                for (let qIdx = 0; qIdx < questions.length; qIdx++) {
+                    const q = questions[qIdx];
+                    const selectedIdx = userAnswers[qIdx]; // bisa null
+
+                    // mulai blok soal
+                    htmlStr += `
+                        <div class="single-question" data-q-index="${qIdx}">
+                            <div class="q-title">
+                                <span class="q-num">${qIdx + 1}</span>
+                                <span class="q-text">${q.question}</span>
+                            </div>
+                            <div class="options-row">
+                    `;
+
+                    // buat option
+                    for (optIdx = 0; optIdx < q.options.length; optIdx++) {
+                        const optionText = q.options[optIdx];
+                        const prefix = String.fromCharCode(65 + optIdx); // A,B,C,D
+
+                        // Tentukan class tambahan jika opsi ini yang dipilih
+                        let additionalClass = '';
+                        let disabledAttr = ''; // kita tidak perlu disabled secara html, kita handle via pointer di css? kita biarkan user mengganti jawaban.
+                        // Namun supaya konsisten, kita beri class selected-correct / selected-wrong jika opsi ini adalah jawaban terpilih.
+
+                        const isSelected = (selectedIdx === optIdx);
+                        let selectedClass = '';
+                        if (isSelected) {
+                            // cek apakah jawaban ini benar?
+                            if (optIdx === q.correctIndex) {
+                                selectedClass = 'selected-correct';
+                            } else {
+                                selectedClass = 'selected-wrong';
+                            }
+                        }
+
+                        htmlStr += `
+                            <div class="option-item">
+                                <button class="opt-button ${selectedClass}" data-q-index="${qIdx}" data-opt-index="${optIdx}">
+                                    <span class="prefix">${prefix}</span>
+                                    <span>${optionText}</span>
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    htmlStr += `</div></div>`; // tutup options-row dan single-question
+                }
+
+                container.innerHTML = htmlStr;
+
+                // Pasang event listener ke semua tombol opt-button
+                const allOptButtons = document.querySelectorAll('.opt-button');
+                allOptButtons.forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const qIdx = parseInt(btn.dataset.qIndex);
+                        const optIdx = parseInt(btn.dataset.optIndex);
+
+                        // Update state userAnswers untuk soal tersebut
+                        userAnswers[qIdx] = optIdx;
+
+                        // Render ulang seluruh soal agar tampilan centang berubah (juga memperbarui warna)
+                        renderAllQuestions();
+
+                        // Perbarui status dan reward (muncul jika semua benar)
+                        updateStatusAndReward();
+                    });
+                });
+
+                // setelah render, update status kembali (untuk menjaga konsistensi)
+                updateStatusAndReward();
+            }
+
+            // Reset semua jawaban ke null
+            function resetAllAnswers() {
+                userAnswers = [null, null, null, null, null];
+                renderAllQuestions();
+                updateStatusAndReward();
+                // sembunyikan reward
+                rewardBox.classList.add('hidden');
+            }
+
+            // Inisialisasi pertama
+            renderAllQuestions();
+
+            // Event listener reset
+            resetBtn.addEventListener('click', function() {
+                resetAllAnswers();
+            });
+
+            // perbaiki referensi correctCountSpan setelah render kadang berubah? kita update manual
+            // kita juga akan update link final (opsional)
+            // link bisa diganti dinamis jika ingin
+            finalLink.href = FINAL_LINK; // set awal
+
+        })();
+    </script>
+</body>
+</html>
